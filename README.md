@@ -57,10 +57,16 @@ Ingested anonymously from AWS Open Data (`s3://indian-supreme-court-judgments` &
 
 - **Takeaway:** Hybrid RRF + reranking lifted **`Recall@10` from `0.870` → `0.960` (+9.0%)**, while exposing why unweighted RRF hurts top-1 precision on citation-heavy legal text.
 
-### 2. Strict Temporal OOD Retrieval (`<= 2022` Fit → Unseen `>= 2024` Test)
-- Train fit: `5,000` SC judgments (`<= 2022`) | Unseen test: `500` SC judgments (`>= 2024`, `491` disjoint queries)
-- **`OOD Recall@1 = 0.279` | `Recall@5 = 0.507` | `Recall@10 = 0.631` | `MRR = 0.381`**
-- *Real finding:* Local CPU `SVD-128` is the primary retrieval bottleneck on unseen post-2024 disjoint queries — motivating a pretrained dense bi-encoder (`bge-m3` / embedding API).
+### 2. Strict Temporal OOD Retrieval (`<= 2022` Fit → Unseen `>= 2024` Test, `491` Disjoint Queries)
+| Method | Recall@1 | Recall@5 | Recall@10 | MRR |
+| :--- | ---: | ---: | ---: | ---: |
+| `BM25Okapi` | **0.768** | **0.935** | **0.967** | **0.838** |
+| `Hybrid_RRF_BM25_Jina_1_1` | 0.690 | 0.864 | 0.921 | 0.761 |
+| `Hybrid_RRF_BM25_Jina_1_1.4` | 0.668 | 0.851 | 0.892 | 0.741 |
+| `Jina_embeddings_v3` (1024-d) | **0.511** | **0.723** | **0.798** | **0.598** |
+| `SVD_128_OOD` (baseline) | 0.279 | 0.507 | 0.631 | 0.381 |
+
+- **Takeaway:** Replacing `SVD-128` with live **`jina-embeddings-v3`** (1024-d asymmetric `retrieval.passage`/`retrieval.query`, `27.2s`, `57,778` tokens) boosted **dense `Recall@1` from `0.279 → 0.511` (+83%)**, **`Recall@10` from `0.631 → 0.798` (+16.7 pp)**, and **`MRR` from `0.381 → 0.598` (+57%)**. On exact-term metadata queries, `BM25Okapi` still leads — motivating sparse-first weighted RRF.
 
 ### 3. Chunk-Size & Span Integrity (Real 2023–2024 SC PDFs, `50` Probes)
 - `256`-char chunks drop verbatim **Span Integrity to `0.780`** (clipping quotes mid-sentence).
@@ -72,6 +78,8 @@ Ingested anonymously from AWS Open Data (`s3://indian-supreme-court-judgments` &
 - **24-probe adversarial guardrail red-team:** Moving from regex denylist → **default-deny legal allowlist** raised recall **`0.688 → 1.000`** (`FPR = 0.000` on those 24 probes).
 - **3-Layer separated eval:** Layer 2 tool/SSRF checks **`4/4`**, Layer 3 agent mean **Faithfulness `1.000` / Correctness `0.950` / Relevancy `0.900`** on `v2.0` prompts (caveat: small `n=2` self-judge sample).
 - **20,000-row deterministic stress benchmark:** **`32,139.7 rows/s`**, `p50 = 0.028 ms`, `p95 = 0.042 ms`, `p99 = 0.080 ms` (deterministic CPU path only; live LLM latency is `~2–7 s`, with Tavily adding `~5.6 s`).
+- **SSE Streaming & TTFT (`llm_client.py` + `app.py`):** Gemini `streamGenerateContent?alt=sse` streamed `22` live chunks via `st.write_stream`, achieving **`TTFT = 5,538 ms`** vs. **`Total = 7,362 ms`** (`−1.8 s` earlier first token).
+- **LangSmith Observability:** `@traceable` instrumentation across chat, LLM, Tavily, and URL-fetch spans streaming to `https://aws.api.smith.langchain.com` (`agent_id=legal-support-ai`, `env=local`).
 - **GitHub Actions CI (`.github/workflows/ci.yml`):** Passing end-to-end on SHA-256 GitHub repo (`GIT_DEFAULT_HASH: sha256`, `30/30` tests, golden dataset validator, `.dockerignore` check, Docker build).
 
 ---

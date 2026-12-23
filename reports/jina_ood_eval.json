@@ -1,0 +1,40 @@
+{
+  "model": "jina-embeddings-v3",
+  "unseen_docs_gte_2024": 500,
+  "disjoint_queries": 491,
+  "embedding_dim": 1024,
+  "embed_seconds": 27.21,
+  "total_tokens": 57778,
+  "results": {
+    "BM25Okapi": {
+      "recall_at_1": 0.7678,
+      "recall_at_5": 0.9348,
+      "recall_at_10": 0.9674,
+      "mrr": 0.8382
+    },
+    "SVD_128_OOD": {
+      "recall_at_1": 0.279,
+      "recall_at_5": 0.5071,
+      "recall_at_10": 0.6314,
+      "mrr": 0.3812
+    },
+    "Jina_embeddings_v3": {
+      "recall_at_1": 0.5112,
+      "recall_at_5": 0.723,
+      "recall_at_10": 0.7984,
+      "mrr": 0.5984
+    },
+    "Hybrid_RRF_BM25_Jina_1_1": {
+      "recall_at_1": 0.6904,
+      "recall_at_5": 0.8635,
+      "recall_at_10": 0.9206,
+      "mrr": 0.7608
+    },
+    "Hybrid_RRF_BM25_Jina_1_1.4": {
+      "recall_at_1": 0.668,
+      "recall_at_5": 0.8513,
+      "recall_at_10": 0.8921,
+      "mrr": 0.7411
+    }
+  }
+}
