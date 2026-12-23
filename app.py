@@ -11,8 +11,11 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from audit_swarm.config import get_data_dir, load_dotenv
+
+load_dotenv()
+
 from audit_swarm.chat_engine import LegalAuditChatEngine
-from audit_swarm.config import get_data_dir
 from audit_swarm.eval_hybrid import load_catalog_docs
 from audit_swarm.file_safety import process_uploaded_file
 from audit_swarm.hybrid_retrieval import HybridRetriever

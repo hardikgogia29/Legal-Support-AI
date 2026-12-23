@@ -1,12 +1,14 @@
 """Live Gemini REST client with retry, exponential backoff, and model fallback."""
 
 import json
+import os
 import re
 import time
 from typing import Any, Dict, List, Sequence
 import requests
+from langsmith import traceable
 
-from .config import get_gemini_api_key, get_gemini_model
+from .config import get_gemini_api_key, get_gemini_model, load_dotenv
 from .guardrails import redact_pii
 from .models import ExtractedFact, SourceDocument
 from .prompts import FACT_EXTRACTOR_SYSTEM_PROMPT
@@ -47,6 +49,7 @@ class GeminiClient:
                 "Set it in your environment or .env file."
             )
 
+    @traceable(run_type="llm", name="gemini_generate_content")
     def generate_text(
         self,
         prompt: str,

@@ -8,3 +8,4 @@ scikit-learn>=1.4
 streamlit>=1.36
 langgraph>=0.2
 langgraph-checkpoint-sqlite>=2.0
+langsmith>=0.1

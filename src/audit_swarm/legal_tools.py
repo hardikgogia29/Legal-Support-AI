@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List
 from urllib.parse import urlparse
 import requests
+from langsmith import traceable
 
 from .guardrails import _contains_injection
 from .news_adapter import TavilyNewsAdapter
@@ -60,6 +61,7 @@ def _is_public_http_url(url: str) -> tuple[bool, str]:
     return True, "OK"
 
 
+@traceable(run_type="tool", name="fetch_legal_url")
 def fetch_legal_url(url: str, timeout: int = 12) -> ToolCallResult:
     """Safely fetch a public HTTP/HTTPS legal/regulatory webpage with SSRF & injection guards."""
     t0 = time.perf_counter()

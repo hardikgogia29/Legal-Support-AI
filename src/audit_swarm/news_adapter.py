@@ -4,6 +4,7 @@ import os
 from typing import Any, Dict, List
 from urllib.parse import urlparse
 import requests
+from langsmith import traceable
 from .config import load_dotenv
 
 
@@ -21,6 +22,7 @@ class TavilyNewsAdapter:
     def configured(self) -> bool:
         return bool(self.api_key)
 
+    @traceable(run_type="tool", name="tavily_legal_news_search")
     def search_legal_news(self, query: str, max_results: int = 5) -> Dict[str, Any]:
         if not self.api_key:
             return {

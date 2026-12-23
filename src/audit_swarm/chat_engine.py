@@ -10,13 +10,15 @@ Wires together:
 """
 
 import hashlib
+import os
 import re
 import time
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional
+from langsmith import traceable
 
-from .config import CUTOFF_DATE
+from .config import CUTOFF_DATE, load_dotenv
 from .graph import build_audit_graph, create_sqlite_checkpointer
 from .guardrails import GuardrailDecision, _contains_injection, evaluate_input_guardrails, redact_pii
 from .hybrid_retrieval import HybridRetriever
@@ -106,6 +108,7 @@ def resolve_regime(offence_date: Optional[date]) -> tuple[str, str]:
 
 class LegalAuditChatEngine:
     def __init__(self, retriever: HybridRetriever, checkpointer: Optional[Any] = None):
+        load_dotenv()
         self.retriever = retriever
         self.news = TavilyNewsAdapter()
         self.checkpointer = checkpointer or create_sqlite_checkpointer()
@@ -119,6 +122,14 @@ class LegalAuditChatEngine:
             self._llm = GeminiClient()
         return self._llm
 
+    @traceable(
+        run_type="chain",
+        name="legal_support_ai_turn",
+        metadata={
+            "agent_id": os.getenv("LANGSMITH_AGENT_ID", "legal-support-ai"),
+            "environment": os.getenv("LANGSMITH_AGENT_ENVIRONMENT", "local"),
+        },
+    )
     def answer(
         self,
         user_query: str,
