@@ -3,6 +3,8 @@
 A local-first, citation-verified Indian legal research and document-audit assistant built on **10.14 million real Supreme Court & High Court judgments (1950–2026)**, enforcing India's **July 1, 2024** statutory transition (`IPC / CrPC / IEA` ↔ `BNS / BNSS / BSA`) with a compiled **LangGraph `StateGraph`**, persistent SQLite multi-thread memory (`SqliteSaver`), hybrid retrieval, upload/PII guardrails, and honest, non-circular evaluation benchmarks.
 
 > **Status:** Pre-production prototype (`6.3 / 10` across independent backend, security, and eval audits — see `audits/`). Every metric below reflects actual measured runs, including known limitations and failure modes.
+>
+> 📄 **[View the Final End-to-End Evaluation Report →](https://github.com/hardikgogia29/Legal-Support-AI/blob/main/reports/FINAL_EVALUATION_REPORT.md)**
 
 ---
 
