@@ -90,15 +90,23 @@ class HybridRetriever:
         top_idx = top_idx[np.argsort(-sims[top_idx])]
         return [(int(i), float(sims[i])) for i in top_idx if sims[i] > 0.0]
 
-    def search_hybrid_rrf(self, query: str, top_k: int = 20, pool_k: int = 40) -> List[Tuple[int, float]]:
+    def search_hybrid_rrf(
+        self,
+        query: str,
+        top_k: int = 20,
+        pool_k: int = 40,
+        w_bm25: float = 2.5,
+        w_dense: float = 0.5,
+    ) -> List[Tuple[int, float]]:
+        """Sparse-first weighted Reciprocal Rank Fusion (preserves exact legal citations/dates)."""
         bm25_hits = self.search_bm25(query, top_k=pool_k)
         dense_hits = self.search_dense(query, top_k=pool_k)
 
         rrf_scores: Dict[int, float] = {}
         for rank, (idx, _sc) in enumerate(bm25_hits, start=1):
-            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (self.rrf_k + rank)
+            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + w_bm25 / (self.rrf_k + rank)
         for rank, (idx, _sc) in enumerate(dense_hits, start=1):
-            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (self.rrf_k + rank)
+            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + w_dense / (self.rrf_k + rank)
 
         ranked = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
         return ranked[:top_k]
