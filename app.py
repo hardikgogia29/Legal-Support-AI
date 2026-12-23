@@ -213,28 +213,30 @@ if user_prompt:
         st.markdown(user_prompt)
 
     with st.chat_message("assistant", avatar="⚖️"):
-        with st.spinner("Thinking..."):
-            res = engine.answer(
-                user_query=user_prompt,
-                persona=persona,
-                offence_date=offence_date,
-                uploaded_doc_text=uploaded_text,
-                use_live_news=use_live_news,
-                thread_id=active_tid,
-                conversation_history=recent_history,
-            )
-        if res.blocked:
-            st.warning(res.answer)
+        token_stream, stream_meta = engine.stream_answer(
+            user_query=user_prompt,
+            persona=persona,
+            offence_date=offence_date,
+            uploaded_doc_text=uploaded_text,
+            use_live_news=use_live_news,
+            thread_id=active_tid,
+            conversation_history=recent_history,
+        )
+        full_answer = st.write_stream(token_stream)
+        if not isinstance(full_answer, str):
+            full_answer = stream_meta.get("full_text", "")
+        if stream_meta.get("blocked"):
             meta_obj = {"regime": "BLOCKED"}
         else:
-            st.markdown(res.answer)
             meta_obj = {
-                "regime": res.regime,
-                "elec_cert_required": res.elec_cert_required,
-                "offence_date_used": res.offence_date_used,
-                "citations": res.citations,
-                "news_items": res.news_items,
-                "pii_redactions": res.pii_redactions,
+                "regime": stream_meta.get("regime"),
+                "elec_cert_required": stream_meta.get("elec_cert_required"),
+                "offence_date_used": stream_meta.get("offence_date_used"),
+                "citations": stream_meta.get("citations", []),
+                "news_items": stream_meta.get("news_items", []),
+                "pii_redactions": stream_meta.get("pii_redactions", []),
+                "ttft_ms": stream_meta.get("ttft_ms", 0.0),
+                "latency_ms": stream_meta.get("latency_ms", 0.0),
             }
-    thread_store.append_message(active_tid, "assistant", res.answer, meta=meta_obj)
+    thread_store.append_message(active_tid, "assistant", full_answer, meta=meta_obj)
     st.rerun()

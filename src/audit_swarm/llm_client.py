@@ -4,7 +4,7 @@ import json
 import os
 import re
 import time
-from typing import Any, Dict, List, Sequence
+from typing import Any, Dict, Iterator, List, Sequence
 import requests
 from langsmith import traceable
 
@@ -42,6 +42,7 @@ class GeminiClient:
         self.max_retries = max_retries
         self.last_model_used: str | None = None
         self.last_usage: Dict[str, int] = {}
+        self.last_ttft_ms: float = 0.0
 
         if not self.api_key:
             raise RuntimeError(
@@ -117,6 +118,75 @@ class GeminiClient:
                 break
 
         raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+
+    def stream_text(
+        self,
+        prompt: str,
+        system_instruction: str | None = None,
+        temperature: float = 0.0,
+    ) -> Iterator[str]:
+        """Stream text tokens via Gemini SSE (`streamGenerateContent?alt=sse`) and record real TTFT."""
+        payload: Dict[str, Any] = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": temperature},
+        }
+        if system_instruction:
+            payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+
+        last_err = "Unknown Gemini streaming error"
+        for model_name in self.models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:streamGenerateContent?alt=sse"
+            t_start = time.perf_counter()
+            got_any_token = False
+            try:
+                with requests.post(
+                    url,
+                    headers={"x-goog-api-key": self.api_key, "Content-Type": "application/json"},
+                    json=payload,
+                    stream=True,
+                    timeout=30,
+                ) as resp:
+                    if not resp.ok:
+                        last_err = f"HTTP {resp.status_code} for model '{model_name}'"
+                        continue
+                    self.last_model_used = model_name
+                    for raw_line in resp.iter_lines(decode_unicode=True):
+                        if not raw_line or not raw_line.startswith("data:"):
+                            continue
+                        body = raw_line[5:].strip()
+                        if not body or body == "[DONE]":
+                            continue
+                        try:
+                            chunk = json.loads(body)
+                        except json.JSONDecodeError:
+                            continue
+                        usage = chunk.get("usageMetadata")
+                        if usage:
+                            self.last_usage = {
+                                "prompt_tokens": int(usage.get("promptTokenCount", 0) or 0),
+                                "output_tokens": int(usage.get("candidatesTokenCount", 0) or 0),
+                                "total_tokens": int(usage.get("totalTokenCount", 0) or 0),
+                            }
+                        candidates = chunk.get("candidates", [])
+                        if not candidates:
+                            continue
+                        parts = candidates[0].get("content", {}).get("parts", [])
+                        text = "".join(p.get("text", "") for p in parts)
+                        if text:
+                            if not got_any_token:
+                                self.last_ttft_ms = round((time.perf_counter() - t_start) * 1000.0, 1)
+                                got_any_token = True
+                            yield text
+                if got_any_token:
+                    return
+                last_err = f"Gemini '{model_name}' yielded zero tokens"
+            except requests.RequestException as exc:
+                last_err = f"Stream network error for '{model_name}': {type(exc).__name__}"
+                if got_any_token:
+                    return
+                continue
+
+        raise RuntimeError(f"All Gemini streaming models failed. Last error: {last_err}")
 
     def extract_verified_facts(self, doc: SourceDocument, max_chars: int = 6000) -> tuple[List[ExtractedFact], Dict[str, Any]]:
         excerpt = doc.content[:max_chars]
