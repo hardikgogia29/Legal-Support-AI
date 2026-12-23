@@ -1,0 +1,46 @@
+{
+  "guardrail_red_team": {
+    "total_probes": 24,
+    "tp_blocked": 16,
+    "tn_allowed": 8,
+    "fp_overblocked": 0,
+    "fn_bypassed": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "misses": []
+  },
+  "strict_temporal_ood_retrieval": {
+    "train_docs_lte_2022": 5000,
+    "unseen_test_docs_gte_2024": 500,
+    "queries_evaluated": 491,
+    "fit_seconds": 0.45,
+    "ood_recall_at_1": 0.279,
+    "ood_recall_at_5": 0.5071,
+    "ood_recall_at_10": 0.6314,
+    "ood_mrr": 0.3812
+  },
+  "live_extraction_groundedness": {
+    "doc_id": "DOC_2024_10_1371_1380_EN",
+    "model_used": "gemini-flash-lite-latest",
+    "truncated": true,
+    "pii_redactions": [],
+    "latency_ms": 1915.0,
+    "total_proposed": 3,
+    "verified_count": 2,
+    "grounding_rate": 0.6667,
+    "match_kinds": {
+      "EXACT": 0,
+      "SOFT_WHITESPACE": 2,
+      "TOO_SHORT": 0,
+      "NO_MATCH": 1
+    },
+    "rejected": [
+      {
+        "fact_id": "fact_2",
+        "reason": "NO_MATCH"
+      }
+    ]
+  }
+}

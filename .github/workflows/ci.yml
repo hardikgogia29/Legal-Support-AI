@@ -1,0 +1,47 @@
+name: Legal Evidence Audit Swarm CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run full unit & integration test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify locked golden dataset manifest integrity
+        run: python golden_dataset/stage1_validator.py golden_dataset/candidates.jsonl
+
+      - name: Verify .dockerignore blocks secrets & local data
+        run: |
+          test -f .dockerignore
+          grep -q "^\.env$" .dockerignore
+          grep -q "^data/$" .dockerignore
+
+  docker-build-check:
+    runs-on: ubuntu-latest
+    needs: test-and-verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build production Docker image
+        run: docker build -t legal-evidence-audit-swarm:ci .

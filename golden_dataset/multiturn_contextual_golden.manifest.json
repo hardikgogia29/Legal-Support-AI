@@ -1,0 +1,41 @@
+{
+  "dataset_name": "multiturn_contextual_golden",
+  "output_file": "C:\\Users\\harsi\\.gemini\\antigravity\\scratch\\legal-evidence-audit-swarm\\golden_dataset\\multiturn_contextual_golden.jsonl",
+  "sha256": "0d08ae6310fb6391404bf1f42e61057ce8a78dd4fcfe48e7e7e532178d147c48",
+  "bytes": 45376,
+  "verification": "PASSED_EXACT_WHITESPACE_NORMALIZED",
+  "total_rows": 30,
+  "total_turns": 60,
+  "cross_document_rows": 10,
+  "single_document_rows": 20,
+  "total_spans": 98,
+  "verified_spans": 98,
+  "verified_span_rate": 1.0,
+  "covered_doc_count": 10,
+  "doc_coverage": {
+    "DOC_2023_10_1083_1090_EN": 5,
+    "DOC_2023_10_1133_1138_EN": 4,
+    "DOC_2023_10_1139_1146_EN": 4,
+    "DOC_2023_10_1147_1154_EN": 5,
+    "DOC_2023_10_126_132_EN": 4,
+    "DOC_2024_10_1371_1380_EN": 4,
+    "DOC_2024_10_1475_1482_EN": 4,
+    "DOC_2024_10_1503_1512_EN": 3,
+    "DOC_2024_10_150_153_EN": 3,
+    "DOC_2024_10_1726_1735_EN": 5
+  },
+  "domain_distribution": {
+    "arbitration_commercial": 2,
+    "civil_procedure": 2,
+    "constitutional_education": 2,
+    "corporate_banking": 3,
+    "criminal_evidence": 2,
+    "criminal_ipc": 4,
+    "criminal_procedure": 2,
+    "cross_document_evidence": 2,
+    "cross_document_procedure": 3,
+    "cross_document_regime": 4,
+    "labor_compensation": 2,
+    "medical_tort": 2
+  }
+}

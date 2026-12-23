@@ -1,0 +1,26 @@
+{
+  "input_file": "golden_dataset\\candidates.jsonl",
+  "input_sha256": "9019f40e5c9bf968f06274fb5deef15d52800da230f3f63ab903d5ad9ef2957e",
+  "stage": "STAGE_1_DETERMINISTIC_PRE_LOCK",
+  "stage_2_llm_judge_status": "PENDING",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "results": [
+    {
+      "case_id": "GOLDEN_TRAP_001",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "GOLDEN_TRAP_002",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "GOLDEN_TRAP_003",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

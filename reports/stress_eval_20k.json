@@ -1,0 +1,33 @@
+{
+  "rows_evaluated": 20000,
+  "duckdb_load_seconds": 0.1,
+  "total_pipeline_seconds": 0.622,
+  "throughput_rows_per_sec": 32139.7,
+  "latency_ms": {
+    "guardrails": {
+      "p50": 0.0201,
+      "p95": 0.0311,
+      "p99": 0.0475
+    },
+    "verbatim_verifier": {
+      "p50": 0.0005,
+      "p95": 0.0008,
+      "p99": 0.0016
+    },
+    "temporal_router": {
+      "p50": 0.0066,
+      "p95": 0.01,
+      "p99": 0.0221
+    },
+    "end_to_end_row": {
+      "p50": 0.0281,
+      "p95": 0.0424,
+      "p99": 0.0796
+    }
+  },
+  "rates": {
+    "guardrail_allow_rate": 1.0,
+    "verbatim_pass_rate": 1.0,
+    "temporal_router_accuracy": 1.0
+  }
+}

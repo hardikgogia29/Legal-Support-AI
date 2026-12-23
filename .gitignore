@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+*.key
+
+# Local data & DB (downloaded PDFs, extracted payloads, SQLite, DuckDB, Parquet)
+data/
+*.db
+*.db-*
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/

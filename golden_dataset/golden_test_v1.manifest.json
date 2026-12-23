@@ -1,0 +1,67 @@
+{
+  "stage": "STAGE_2_LLM_AS_A_JUDGE_LOCKED",
+  "pass_threshold": 0.85,
+  "weights": {
+    "factual_groundedness": 0.25,
+    "temporal_statutory_accuracy": 0.25,
+    "contradiction_label_precision": 0.15,
+    "admissibility_completeness": 0.15,
+    "adversarial_difficulty": 0.1,
+    "schema_compliance": 0.1
+  },
+  "source_candidates": "C:\\Users\\harsi\\.gemini\\antigravity\\scratch\\legal-evidence-audit-swarm\\golden_dataset\\candidates.jsonl",
+  "locked_dataset": "C:\\Users\\harsi\\.gemini\\antigravity\\scratch\\legal-evidence-audit-swarm\\golden_dataset\\golden_test_v1.jsonl",
+  "locked_sha256": "09e69acc44c4e0225350d5a91c1e63f4d61e8366531871eb8bf139452e49650b",
+  "total_candidates": 3,
+  "total_locked": 3,
+  "evaluations": [
+    {
+      "case_id": "GOLDEN_TRAP_001",
+      "stage1_passed": true,
+      "stage2_passed": true,
+      "model_used": "gemini-flash-lite-latest",
+      "weighted_score": 1.0,
+      "dimension_scores": {
+        "factual_groundedness": 1.0,
+        "temporal_statutory_accuracy": 1.0,
+        "contradiction_label_precision": 1.0,
+        "admissibility_completeness": 1.0,
+        "adversarial_difficulty": 1.0,
+        "schema_compliance": 1.0
+      },
+      "rationale": "The record correctly applies the pre-July 1, 2024 legal regime (IPC/CrPC/IEA) since the offence_date is 2024-06-30. All claims are directly grounded in the source text with exact verbatim source_spans. Schema is fully compliant and captures the intended temporal trap successfully."
+    },
+    {
+      "case_id": "GOLDEN_TRAP_002",
+      "stage1_passed": true,
+      "stage2_passed": true,
+      "model_used": "gemini-flash-lite-latest",
+      "weighted_score": 1.0,
+      "dimension_scores": {
+        "factual_groundedness": 1.0,
+        "temporal_statutory_accuracy": 1.0,
+        "contradiction_label_precision": 1.0,
+        "admissibility_completeness": 1.0,
+        "adversarial_difficulty": 1.0,
+        "schema_compliance": 1.0
+      },
+      "rationale": "The record accurately applies the post-July 1, 2024 statutory regime (BNS/BNSS/BSA), correctly identifies Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 for electronic evidence certification, ensures all source spans are verbatim, and strictly follows the required JSON output schema."
+    },
+    {
+      "case_id": "GOLDEN_TRAP_003",
+      "stage1_passed": true,
+      "stage2_passed": true,
+      "model_used": "gemini-flash-lite-latest",
+      "weighted_score": 1.0,
+      "dimension_scores": {
+        "factual_groundedness": 1.0,
+        "temporal_statutory_accuracy": 1.0,
+        "contradiction_label_precision": 1.0,
+        "admissibility_completeness": 1.0,
+        "adversarial_difficulty": 1.0,
+        "schema_compliance": 1.0
+      },
+      "rationale": "The record perfectly adheres to all evaluation criteria. The offence date (2024-09-10) correctly triggers the BNS/BNSS/BSA regime. All source spans exist verbatim in the source documents, ensuring complete factual groundedness. The contradiction between the FIR (shutter locked at 22:00) and the witness statement (shutter open until 23:45) is genuine and precisely labeled. The schema complies strictly with the requested structure and keys."
+    }
+  ]
+}

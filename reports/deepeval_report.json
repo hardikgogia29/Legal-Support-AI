@@ -1,0 +1,67 @@
+{
+  "framework": "DeepEval-Compatible LLM-as-a-Judge",
+  "model": "gemini-flash-lite-latest",
+  "docs_evaluated": 5,
+  "mean_answer_relevancy": 1.0,
+  "mean_correctness": 1.0,
+  "mean_faithfulness": 1.0,
+  "pearson_relevancy_vs_correctness": "N/A (zero variance)",
+  "pearson_correctness_vs_faithfulness": "N/A (zero variance)",
+  "details": [
+    {
+      "doc_id": "DOC_2024_10_1371_1380_EN",
+      "model_used": "gemini-flash-lite-latest",
+      "gen_latency_ms": 2960.4,
+      "judge_latency_ms": 1238.2,
+      "answer_relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "composite": 1.0,
+      "reason": "The actual output accurately and comprehensively summarizes the core legal dispute, key parties, and statutory provisions based exclusively on the provided context, without any hallucinations or irrelevant information."
+    },
+    {
+      "doc_id": "DOC_2024_10_1475_1482_EN",
+      "model_used": "gemini-flash-lite-latest",
+      "gen_latency_ms": 4141.3,
+      "judge_latency_ms": 1296.2,
+      "answer_relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "composite": 1.0,
+      "reason": "The actual output accurately summarizes the legal dispute, identifies all key parties, and correctly notes the case/appeal number while observing the absence of specific statutory provisions in the provided text, perfect"
+    },
+    {
+      "doc_id": "DOC_2024_10_1503_1512_EN",
+      "model_used": "gemini-flash-lite-latest",
+      "gen_latency_ms": 2598.9,
+      "judge_latency_ms": 2467.1,
+      "answer_relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "composite": 1.0,
+      "reason": "The actual output accurately summarizes the core legal dispute, key parties, and statutory provisions/orders based entirely on the provided context without any hallucinations."
+    },
+    {
+      "doc_id": "DOC_2024_10_150_153_EN",
+      "model_used": "gemini-flash-lite-latest",
+      "gen_latency_ms": 1544.0,
+      "judge_latency_ms": 1617.6,
+      "answer_relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "composite": 1.0,
+      "reason": "The actual output accurately summarizes the core legal dispute, identifies all key parties from the text, and correctly lists the statutory provisions (Articles 32 and 142 of the Constitution of India) and the final orde"
+    },
+    {
+      "doc_id": "DOC_2024_10_1726_1735_EN",
+      "model_used": "gemini-flash-lite-latest",
+      "gen_latency_ms": 5104.6,
+      "judge_latency_ms": 1937.6,
+      "answer_relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "composite": 1.0,
+      "reason": "The output accurately summarizes the core legal dispute, key parties, statutory provisions, and orders mentioned in the retrieved text without any hallucinations or irrelevant information."
+    }
+  ]
+}

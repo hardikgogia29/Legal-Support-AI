@@ -1,0 +1,21 @@
+{
+  "stage": "STAGE_1_STRATIFIED_DETERMINISTIC_LOCKED",
+  "stage_2_llm_judge_status": "READY_FOR_SAMPLE_AUDIT",
+  "output_file": "C:\\Users\\harsi\\.gemini\\antigravity\\scratch\\legal-evidence-audit-swarm\\golden_dataset\\golden_stratified_10000.jsonl",
+  "sha256": "37488779c69bd404d7c9f0ef28c00e22c908221394a19288e9a6bc359bc882e7",
+  "total_rows": 10000,
+  "by_regime": {
+    "IPC_1860_CrPC_1973_IEA_1872": 5000,
+    "BNS_2023_BNSS_2023_BSA_2023": 5000
+  },
+  "by_court": {
+    "SC": 2000,
+    "HC": 8000
+  },
+  "by_trap": {
+    "REGIME_BOUNDARY_CHECK": 3336,
+    "MISSING_ELECTRONIC_CERT_CHECK": 3332,
+    "CONTRADICTION_TIMELINE_CHECK": 3332
+  },
+  "verbatim_pass_rate": 1.0
+}

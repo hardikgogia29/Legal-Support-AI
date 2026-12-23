@@ -1,0 +1,49 @@
+{
+  "corpus_docs_indexed": 10000,
+  "num_queries": 200,
+  "dense_dims": 128,
+  "load_seconds": 0.11,
+  "index_build_seconds": 1.37,
+  "results": [
+    {
+      "method": "BM25Okapi",
+      "recall_at_1": 0.855,
+      "recall_at_3": 0.87,
+      "recall_at_5": 0.87,
+      "recall_at_10": 0.87,
+      "mrr": 0.8617,
+      "ndcg_at_10": 0.8638,
+      "avg_query_ms": 7.5
+    },
+    {
+      "method": "Dense_SVD_128",
+      "recall_at_1": 0.27,
+      "recall_at_3": 0.425,
+      "recall_at_5": 0.52,
+      "recall_at_10": 0.665,
+      "mrr": 0.3812,
+      "ndcg_at_10": 0.4481,
+      "avg_query_ms": 6.31
+    },
+    {
+      "method": "Hybrid_RRF_k60",
+      "recall_at_1": 0.31,
+      "recall_at_3": 0.545,
+      "recall_at_5": 0.665,
+      "recall_at_10": 0.79,
+      "mrr": 0.4538,
+      "ndcg_at_10": 0.5341,
+      "avg_query_ms": 14.23
+    },
+    {
+      "method": "Hybrid_RRF_Reranked",
+      "recall_at_1": 0.65,
+      "recall_at_3": 0.83,
+      "recall_at_5": 0.87,
+      "recall_at_10": 0.96,
+      "mrr": 0.7552,
+      "ndcg_at_10": 0.8045,
+      "avg_query_ms": 14.96
+    }
+  ]
+}

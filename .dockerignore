@@ -1,0 +1,20 @@
+# Secrets
+.env
+.env.*
+*.key
+
+# Local data & DBs (never bake into Docker layers)
+data/
+*.db
+*.db-*
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Git & caches
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

@@ -1,0 +1,10 @@
+{
+  "output_file": "C:\\Users\\harsi\\.gemini\\antigravity\\scratch\\legal-evidence-audit-swarm\\golden_dataset\\contextual_eval_golden_100.jsonl",
+  "sha256": "4e3db84dcac1c424f5e49b27fbe934e1d9ceec98a5a16f9c5c8fc763e31efba7",
+  "total_rows": 100,
+  "curated_doctrinal": 5,
+  "sc_ipc": 25,
+  "sc_bns": 25,
+  "hc_ipc": 22,
+  "hc_bns": 23
+}

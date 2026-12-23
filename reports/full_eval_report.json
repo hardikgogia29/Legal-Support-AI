@@ -1,0 +1,25 @@
+{
+  "golden_dataset_file": "C:\\Users\\harsi\\.gemini\\antigravity\\scratch\\legal-evidence-audit-swarm\\golden_dataset\\golden_stratified_10000.jsonl",
+  "golden_dataset_sha256": "37488779c69bd404d7c9f0ef28c00e22c908221394a19288e9a6bc359bc882e7",
+  "system_evals": {
+    "total_rows_evaluated": 10000,
+    "elapsed_seconds": 0.151,
+    "throughput_rows_per_sec": 66377.6,
+    "schema_compliance_rate": 1.0,
+    "verbatim_strict_rate": 1.0,
+    "verbatim_soft_whitespace_rate": 1.0,
+    "temporal_router_accuracy": 1.0,
+    "temporal_rows_dated": 10000,
+    "electronic_cert_mapping_accuracy": 1.0,
+    "guardrail_suite_accuracy": 1.0,
+    "guardrail_suite_passed": "8/8"
+  },
+  "model_evals": {
+    "model_used": "gemini-flash-lite-latest",
+    "sample_size": 8,
+    "json_compliance_rate": 1.0,
+    "regime_accuracy": 1.0,
+    "elec_cert_accuracy": 1.0,
+    "avg_latency_ms": 2388.5
+  }
+}
