@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONPATH: src
+      GIT_DEFAULT_HASH: sha256
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,6 +40,8 @@ jobs:
   docker-build-check:
     runs-on: ubuntu-latest
     needs: test-and-verify
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
