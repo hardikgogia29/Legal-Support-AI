@@ -64,7 +64,8 @@ def guardrail_node(state: GraphAuditState) -> Dict[str, Any]:
         "guardrail_reason": dec.reason,
         "sanitized_query": dec.sanitized_text,
         "pii_redactions": dec.redactions,
-        "trace": _append_trace(state, "guardrail"),
+        "retry_count": 0,
+        "trace": ["guardrail"],  # reset per turn so persistent thread_id doesn't append stale traces
     }
 
 
