@@ -66,11 +66,13 @@ Ingested anonymously from AWS Open Data (`s3://indian-supreme-court-judgments` &
 - `256`-char chunks drop verbatim **Span Integrity to `0.780`** (clipping quotes mid-sentence).
 - `1024–2048`-char chunks reach **`1.000` Span Integrity** (`fixed_char @ 1024`: `MRR = 0.721`; `recursive_paragraph @ 2048`: `MRR = 0.720`, `Recall@5 = 0.900`).
 
-### 4. Groundedness, Guardrails, Tools & Latency
+### 4. Groundedness, Guardrails, Prompts, Tools & Latency
+- **Versioned `v2.0` rubric prompts (`src/audit_swarm/prompts.py`):** Live Layer 3 eval improved **Faithfulness `0.975 → 1.000`** (`Correctness = 0.950`, `Relevancy = 0.900`, `P1` latency `6,777 → 6,450 ms`, `P2` latency `17,375 → 13,276 ms`).
 - **Live Gemini extraction (`verify_span`, `min_chars=12`, `min_tokens=3`):** **`2/3` (`66.7%`)** verified on a real truncated 2024 SC PDF (automatically rejected 1 PDF line-break mismatch).
 - **24-probe adversarial guardrail red-team:** Moving from regex denylist → **default-deny legal allowlist** raised recall **`0.688 → 1.000`** (`FPR = 0.000` on those 24 probes).
-- **3-Layer separated eval:** Layer 2 tool/SSRF checks **`4/4`**, Layer 3 agent mean **Relevancy `0.950` / Correctness `0.950` / Faithfulness `0.975`** (caveat: small self-judge sample).
+- **3-Layer separated eval:** Layer 2 tool/SSRF checks **`4/4`**, Layer 3 agent mean **Faithfulness `1.000` / Correctness `0.950` / Relevancy `0.900`** on `v2.0` prompts (caveat: small `n=2` self-judge sample).
 - **20,000-row deterministic stress benchmark:** **`32,139.7 rows/s`**, `p50 = 0.028 ms`, `p95 = 0.042 ms`, `p99 = 0.080 ms` (deterministic CPU path only; live LLM latency is `~2–7 s`, with Tavily adding `~5.6 s`).
+- **GitHub Actions CI (`.github/workflows/ci.yml`):** Passing end-to-end on SHA-256 GitHub repo (`GIT_DEFAULT_HASH: sha256`, `30/30` tests, golden dataset validator, `.dockerignore` check, Docker build).
 
 ---
 
@@ -119,12 +121,14 @@ streamlit run app.py
 
 ## Project Layout
 ```text
-├── app.py                        # Chatbot-first Streamlit UI (persistent threads, uploads, telemetry)
+├── app.py                        # Clean ChatGPT-style Streamlit UI (clickable threads, uploads, sources)
 ├── src/audit_swarm/
 │   ├── graph.py                  # Compiled LangGraph StateGraph + SqliteSaver checkpointer
+│   ├── prompts.py                # Versioned v2.0 rubric-driven legal system prompts
 │   ├── chat_engine.py            # End-to-end orchestrator (guardrails, router, RAG, Tavily, Gemini)
 │   ├── thread_store.py           # Persistent WAL-mode SQLite thread & message store
 │   ├── telemetry.py              # LLMOps token/cost/latency tracker (SQLite + LangSmith ready)
+│   ├── rate_limiter.py           # Thread-safe token-bucket rate limiter (12 req/min, burst 5)
 │   ├── guardrails.py             # NFKC/base64 injection shield, default-deny allowlist, PII redaction
 │   ├── file_safety.py            # PDF/CSV/TXT safety caps, formula neutralization, financial PII
 │   ├── legal_tools.py            # SSRF-safe URL fetcher & Tavily tool wrapper
